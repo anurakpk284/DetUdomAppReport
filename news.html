@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข่าวประชาสัมพันธ์ - เทศบาลเมืองเดชอุดม</title>
+    <meta name="description" content="ติดตามข่าวสารประชาสัมพันธ์ กิจกรรม และประกาศต่างๆ จากเทศบาลเมืองเดชอุดม">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="เมนูนำทางหลัก">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html" class="nav-link" role="menuitem">หน้าแรก</a></li>
+                <li class="nav-item" role="none"><a href="news.html" class="nav-link active" role="menuitem" aria-current="page">ข่าวสาร</a></li>
+                <li class="nav-item" role="none"><a href="services.html" class="nav-link" role="menuitem">บริการประชาชน</a></li>
+                <li class="nav-item" role="none"><a href="gallery.html" class="nav-link" role="menuitem">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="#" class="nav-link dropdown-toggle" id="staff-dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false">ทำเนียบบุคลากร <span class="arrow" aria-hidden="true">▾</span></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="staff-dropdown">
+                        <li role="none"><a href="executives.html" role="menuitem">คณะผู้บริหาร</a></li>
+                        <li role="none"><a href="staff.html" role="menuitem">หัวหน้าส่วนราชการ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 300px; padding-top: 120px;">
+        <div class="hero-content">
+            <h2 class="animate-fade-in-up">ข่าวประชาสัมพันธ์</h2>
+            <p class="animate-fade-in-up" style="animation-delay: 0.2s;">อัปเดตข้อมูลข่าวสารล่าสุด กิจกรรม และประกาศสำคัญเพื่อพี่น้องชาวเดชอุดม</p>
+        </div>
+    </header>
+
+    <!-- Main Content: Bento Grid -->
+    <main class="main-content">
+        <div class="bento-container">
+            <!-- Major News 1 (Large) -->
+            <div class="bento-item span-4 row-2 glass">
+                <div class="section-header">
+                    <h3>🗞️ ข่าวเด่นประจำสัปดาห์</h3>
+                    <div class="line"></div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <div style="background: var(--primary-light); height: 200px; border-radius: var(--radius-md); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">📸</div>
+                    <h4 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 15px;">พิธีเปิดศูนย์เรียนรู้เทคโนโลยีและนวัตกรรมชุมชน</h4>
+                    <p>เทศบาลเมืองเดชอุดมเปิดตัวศูนย์เรียนรู้แห่งใหม่ เพื่อส่งเสริมทักษะดิจิทัลให้กับเยาวชนและประชาชนในพื้นที่ มุ่งสู่การเป็นเมืองอัจฉริยะ (Smart City) ในอนาคตอันใกล้...</p>
+                    <a href="#" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: var(--primary); color: white; border-radius: var(--radius-sm); font-weight: 600;">อ่านรายละเอียดเพิ่มเติม</a>
+                </div>
+            </div>
+
+            <!-- Categories Card -->
+            <div class="bento-item span-2 glass">
+                <div class="section-header">
+                    <h3>📂 หมวดหมู่</h3>
+                </div>
+                <ul style="list-style: none; margin-top: 10px;">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary);">• ข่าวจัดซื้อจัดจ้าง</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary);">• ข่าวรับสมัครงาน</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary);">• ข่าวกิจกรรมเทศบาล</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary);">• ประกาศเทศบาล</a></li>
+                </ul>
+            </div>
+
+            <!-- Urgent News -->
+            <div class="bento-item span-2" style="background: #FFF3CD; border-left: 5px solid #FFC107;">
+                <h3 style="color: #856404; margin-bottom: 10px;">⚠️ ประกาศด่วน</h3>
+                <p style="color: #856404; font-size: 0.9rem;">แจ้งปิดการจราจรชั่วคราว บริเวณถนนสายหลัก...</p>
+            </div>
+
+            <!-- News Grid -->
+            <div class="bento-item glass">
+                <h4>ประกาศรับสมัครงาน</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0;">รับสมัครบุคคลเพื่อเลือกสรรเป็นพนักงานจ้าง จำนวน 5 อัตรา...</p>
+                <span style="font-size: 0.75rem; color: var(--primary);">15 เม.ย. 2569</span>
+            </div>
+
+            <div class="bento-item glass">
+                <h4>สรุปผลการดำเนินงาน</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0;">รายงานสรุปผลการดำเนินงานประจำปีงบประมาณ 2568 สำหรับประชาชน...</p>
+                <span style="font-size: 0.75rem; color: var(--primary);">12 เม.ย. 2569</span>
+            </div>
+
+            <div class="bento-item glass">
+                <h4>กิจกรรมวันสงกรานต์</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0;">ประมวลภาพกิจกรรมสืบสานประเพณีสงกรานต์ ประจำปี 2569...</p>
+                <span style="font-size: 0.75rem; color: var(--primary);">10 เม.ย. 2569</span>
+            </div>
+
+            <div class="bento-item glass">
+                <h4>ประกวดราคาจ้าง</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0;">ประกวดราคาจ้างก่อสร้างถนน คสล. ภายในเขตเทศบาล ด้วยวิธี e-bidding...</p>
+                <span style="font-size: 0.75rem; color: var(--primary);">8 เม.ย. 2569</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- News Modal / Popup -->
+    <div class="modal-overlay" id="newsModal" onclick="closeNewsModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeNewsModal()" aria-label="Close">✕</button>
+            <div class="modal-body" id="newsModalBody">
+                <!-- Data will be dynamically injected here -->
+            </div>
+            <div style="margin-top: 30px; text-align: center;">
+                <button onclick="closeNewsModal()" style="padding: 10px 25px; background: rgba(0,0,0,0.05); border: none; border-radius: 20px; cursor: pointer; color: var(--text-main); font-weight: 500;">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+        <p style="margin-top: 10px; opacity: 0.3; font-size: 0.7rem;"><a href="admin.html" style="text-decoration: none; color: inherit;">Admin</a></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const INITIAL_NEWS = [];
+
+            if (!localStorage.getItem('detudom_news')) {
+                localStorage.setItem('detudom_news', JSON.stringify(INITIAL_NEWS));
+            }
+
+            const news = JSON.parse(localStorage.getItem('detudom_news')).filter(n => n.status === 'เผยแพร่');
+            const bentoContainer = document.querySelector('.bento-container');
+            
+            // Keep the first 3 items (Featured News header, Categories, Urgent Announcement)
+            // and replace the rest with dynamic items
+            
+            // Remove old news items if any (items that are NOT span-3 row-2 or categories or urgent)
+            const items = bentoContainer.querySelectorAll('.bento-item');
+            items.forEach((item, index) => {
+                if (index > 2) item.remove();
+            });
+
+            // Update Featured News (item 0)
+            const featured = items[0];
+            const headerText = featured.querySelector('h4');
+            const pText = featured.querySelector('p');
+            const aBtn = featured.querySelector('a'); // Target the "อ่านรายละเอียดเพิ่มเติม" button
+
+            if (news.length > 0) {
+                const latest = news[news.length - 1]; // ข่าวล่าสุด
+                
+                if(headerText) headerText.innerText = latest.topic;
+                if(pText) pText.innerHTML = `<span style="display:inline-block; margin-bottom: 10px; color: var(--primary); font-weight: bold;">[ ${latest.category} ]</span><br>โพสต์เมื่อ: ${latest.date || 'อัปเดตล่าสุด'} <br><br>ติดตามรายละเอียดเพิ่มเติมของข่าวสารฉบับนี้ได้ โดยคลิกที่ปุ่มอ่านรายละเอียด...`;
+                
+                // Show Thumbnail logic
+                const imgPlaceholder = featured.querySelector('div[style*="background: var(--primary-light)"]');
+                if (imgPlaceholder && latest.image) {
+                   imgPlaceholder.innerHTML = `<img src="${latest.image}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" alt="Thumbnail">`;
+                   imgPlaceholder.style.background = "transparent";
+                }
+
+                // Update links to separate page
+                if(aBtn) {
+                   aBtn.href = `news-detail.html?id=${latest.id}`;
+                   aBtn.onclick = null; 
+                }
+            } else {
+                // Clean up default placeholders visually!
+                if(headerText) headerText.innerText = "ยังไม่มีข่าวสารเด่นประจำสัปดาห์";
+                if(pText) pText.innerHTML = "ขณะนี้ยังไม่มีการประกาศข่าวสารหรือเผยแพร่บทความจากทางเทศบาล ระบบจะทำการอัปเดตข้อมูลอัตโนมัติเมื่อมีประกาศใหม่";
+                if(aBtn) aBtn.style.display = "none";
+                const imgPlaceholder = featured.querySelector('.news-image-placeholder');
+                if(imgPlaceholder) {
+                     imgPlaceholder.innerText = "📰";
+                     imgPlaceholder.style.background = "var(--primary-light)";
+                     imgPlaceholder.style.borderColor = "transparent";
+                }
+            }
+
+            // Append other news (ข่าวที่เหลือเรียงต่อลงมา)
+            let counter = 0;
+            news.slice(0, -1).reverse().forEach(item => {
+                counter++;
+                const div = document.createElement('div');
+                
+                // ให้ Grid มีลวดลายที่ดูสลับซับซ้อนขึ้น เริ่มต้นที่ span-2 (กิน 1 ใน 3 ของจอ)
+                let spanClass = "span-2";
+                if (counter % 3 === 0) spanClass = "span-3"; // ทุกๆ 3 สลับอันใหญ่หน่อย
+                if (counter % 4 === 0) spanClass = "span-4"; 
+                
+                div.className = `bento-item glass ${spanClass}`;
+                div.style.display = 'flex';
+                div.style.flexDirection = 'column';
+                div.style.justifyContent = 'space-between';
+                div.style.minHeight = '180px';
+                
+                div.innerHTML = `
+                    <div>
+                        <div style="display: inline-block; padding: 3px 8px; background: rgba(0,86,179,0.08); color: var(--primary); border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px;">
+                            ${item.category}
+                        </div>
+                        <h4 style="font-size: 1.1rem; line-height: 1.4; margin-bottom: 8px;">${item.topic}</h4>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="width: 100%; height: 1px; background: rgba(0,0,0,0.05); margin-bottom: 10px;"></div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">🕒 ${item.date || 'เร็วๆ นี้'}</span>
+                            <a href="news-detail.html?id=${item.id}" style="text-decoration: none; font-size: 0.75rem; color: var(--primary); font-weight: 600; cursor: pointer; transition: color 0.2s;">อ่านต่อ →</a>
+                        </div>
+                    </div>
+                `;
+                bentoContainer.appendChild(div);
+            });
+            
+            // Modal Logic
+            window.openNewsModal = function(id) {
+                const targetNews = news.find(n => n.id === id);
+                if (targetNews) {
+                    const modalBody = document.getElementById('newsModalBody');
+                    modalBody.innerHTML = `
+                        <div style="display:inline-block; padding: 4px 12px; background: var(--primary-light); color: var(--primary); border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin-bottom: 15px;">${targetNews.category}</div>
+                        <h3>${targetNews.topic}</h3>
+                        <div class="meta">
+                            <span>ผู้ประกาศ: <b>${targetNews.author || 'แอดมิน (ผู้ดูแลระบบ)'}</b></span> | 
+                            <span>วันที่ลง: ${targetNews.date || 'อัปเดตล่าสุด'}</span>
+                        </div>
+                        ${targetNews.image ? `<div style="margin: 20px 0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"><img src="${targetNews.image}" style="width:100%; height:auto; display:block;"></div>` : ''}
+                        <div style="color: var(--text-main); line-height: 1.8; font-size: 1.05rem;">
+                            ${targetNews.content ? targetNews.content.replace(/\n/g, '<br>') : '<p>ยังไม่มีข้อความรายละเอียดเพิ่มเติมจากประกาศฉบับนี้</p><p style="margin-top:20px; padding: 15px; background: #fff3cd; color: #856404; border-left: 4px solid #ffc107; border-radius: 4px;">ติดต่อรับรายละเอียดเพิ่มเติมโดยตรงที่หน่วยงาน</p>'}
+                        </div>
+                    `;
+                    document.getElementById('newsModal').classList.add('active');
+                    // Prevent body from scrolling
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+
+            window.closeNewsModal = function() {
+                document.getElementById('newsModal').classList.remove('active');
+                // Restore scrolling
+                document.body.style.overflow = '';
+            };
+        });
+    </script>
+    <script src="js/script.js"></script>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <div id="overlay" class="overlay"></div>
+    
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item active">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริการประชาชน - เทศบาลเมืองเดชอุดม</title>
+    <meta name="description" content="ศูนย์บริการประชาชนออนไลน์ (E-Service) และข้อมูลการบริการต่างๆ ของเทศบาลเมืองเดชอุดม">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .services-grid {
+            grid-template-columns: repeat(4, 1fr) !important;
+        }
+        
+        @media (max-width: 1100px) {
+            .services-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        .service-button {
+            margin-top: auto;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .service-button:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="เมนูนำทางหลัก">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html" class="nav-link" role="menuitem">หน้าแรก</a></li>
+                <li class="nav-item" role="none"><a href="news.html" class="nav-link" role="menuitem">ข่าวสาร</a></li>
+                <li class="nav-item" role="none"><a href="services.html" class="nav-link active" role="menuitem" aria-current="page">บริการประชาชน</a></li>
+                <li class="nav-item" role="none"><a href="gallery.html" class="nav-link" role="menuitem">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="#" class="nav-link dropdown-toggle" id="staff-dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false">ทำเนียบบุคลากร <span class="arrow" aria-hidden="true">▾</span></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="staff-dropdown">
+                        <li role="none"><a href="executives.html" role="menuitem">คณะผู้บริหาร</a></li>
+                        <li role="none"><a href="staff.html" role="menuitem">หัวหน้าส่วนราชการ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 300px; padding-top: 120px;">
+        <div class="hero-content">
+            <h2 class="animate-fade-in-up">บริการประชาชน</h2>
+            <p class="animate-fade-in-up" style="animation-delay: 0.2s;">ยกระดับการให้บริการด้วยระบบออนไลน์ สะดวก รวดเร็ว เข้าถึงได้ทุกที่ทุกเวลา</p>
+        </div>
+    </header>
+
+    <!-- Main Content: Bento Grid (Fixed 4-column for perfect 50/50 split) -->
+    <main class="main-content">
+        <div class="bento-container services-grid">
+            <!-- E-Service Form (Main) - Left Side (50%) -->
+            <div class="bento-item span-2 row-2 glass" id="request-container">
+                <div class="service-card">
+                    <h3 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 10px;">📩 ยื่นเรื่องร้องเรียน / ขอรับบริการ</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">กรอกข้อมูลด้านล่างเพื่อส่งเรื่องให้เจ้าหน้าที่ตรวจสอบ (ข้อมูลจะถูกบันทึกลงในระบบจำลอง)</p>
+                    
+                    <form id="service-request-form">
+                        <div class="form-grid-2" style="margin-bottom: 15px;">
+                            <input type="text" id="req-name" placeholder="ชื่อ-นามสกุล ของท่าน" required class="form-control" style="border-radius: 8px; padding: 12px; border: 1px solid #ddd; width: 100%;">
+                            <input type="tel" id="req-phone" placeholder="เบอร์โทรศัพท์ติดต่อ (ไม่บังคับ)" class="form-control" style="border-radius: 8px; padding: 12px; border: 1px solid #ddd; width: 100%;">
+                        </div>
+                        <select id="req-type" required class="form-control" style="width: 100%; border-radius: 8px; padding: 12px; border: 1px solid #ddd; margin-bottom: 15px; background: white;">
+                            <option value="">-- เลือกประเภทความประสงค์ --</option>
+                            <option value="ไฟฟ้าสาธารณะ">ไฟฟ้าสาธารณะ/ไฟทางดับ</option>
+                            <option value="ท่อระบายน้ำ">ท่อระบายน้ำ/ส่งกลิ่นเหม็น</option>
+                            <option value="ถนน/ทางเดิน">ถนนชำรุด/ทางเดินไม่สะดวก</option>
+                            <option value="ขยะ/สิ่งปฏิกูล">การจัดเก็บขยะ/สิ่งปฏิกูล</option>
+                            <option value="อื่นๆ">อื่นๆ (โปรดระบุในรายละเอียด)</option>
+                        </select>
+                        <div style="margin-bottom: 15px;">
+                            <input type="text" id="req-location" placeholder="📍 สถานที่ / จุดสังเกต (เช่น หน้าเซเว่น, ปากซอย...)" required class="form-control" style="border-radius: 8px; padding: 12px; border: 1px solid #ddd; width: 100%;">
+                        </div>
+                        <textarea id="req-detail" placeholder="รายละเอียดของปัญหาที่ท่านต้องการแจ้ง..." required style="width: 100%; height: 100px; border-radius: 8px; padding: 12px; border: 1px solid #ddd; margin-bottom: 15px; font-family: inherit;"></textarea>
+                        
+                        <!-- Image & Location Action Row -->
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; font-size: 0.85rem; margin-bottom: 10px; color: var(--primary); font-weight: 600;">📸 เลือกวิธีส่งรูปภาพประกอบ</label>
+                            
+                            <div class="form-grid-2" style="gap: 10px; margin-bottom: 10px;">
+                                <!-- Option 1: Attach File (No Location) -->
+                                <button type="button" onclick="document.getElementById('req-image-file').click()" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 15px; background: white; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                                    <span style="font-size: 1.5rem;">📁</span>
+                                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);">แนบรูปจากเครื่อง</span>
+                                </button>
+                                
+                                <!-- Option 2: Take Photo (Location Required First) -->
+                                <button type="button" id="capture-btn" onclick="triggerCapture()" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 15px; background: #94a3b8; border: 2px solid #94a3b8; border-radius: 12px; cursor: pointer; transition: all 0.2s; color: white;">
+                                    <span style="font-size: 1.5rem;" id="capture-icon">📡</span>
+                                    <span style="font-size: 0.85rem; font-weight: 600;" id="capture-text">กดยืนยันพิกัดก่อนถ่าย</span>
+                                </button>
+                            </div>
+
+                            <!-- Status Hidden Area -->
+                            <div id="selection-status" style="display: none; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 10px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
+                                <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
+                                    <span style="font-size: 1rem;">✅</span>
+                                    <span id="file-name-display" style="font-size: 0.8rem; color: #16a34a; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">เลือกรูปภาพแล้ว</span>
+                                    <span id="location-notif" style="font-size: 0.8rem; color: var(--primary); font-weight: 600; display: none;">(🌍 แนบพิกัด)</span>
+                                </div>
+                                <button type="button" onclick="clearSelection()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.8rem; font-weight: 600;">ยกเลิก</button>
+                            </div>
+
+                            <input type="file" id="req-image-file" accept="image/*" style="display: none;">
+                            <input type="file" id="req-image-camera" accept="image/*" capture="environment" style="display: none;">
+                            
+                            <!-- Location Storage -->
+                            <input type="hidden" id="req-lat">
+                            <input type="hidden" id="req-lng">
+                        </div>
+
+                        <button type="submit" class="service-button" id="submit-btn" style="width: 100%; border: none; cursor: pointer;">ส่งเรื่องเข้าสู่ระบบ</button>
+                    </form>
+                </div>
+            </div>
+
+
+
+            <!-- Download Forms - Right Side (50%) -->
+            <div class="bento-item span-2 glass">
+                <div class="section-header">
+                    <h3>📄 ดาวน์โหลดแบบฟอร์ม</h3>
+                </div>
+                <div class="form-grid-2">
+                    <a href="#" style="padding: 10px; border: 1px solid rgba(0,0,0,0.05); border-radius: 8px; font-size: 0.9rem;">📝 แบบคำร้องขอจดทะเบียน</a>
+                    <a href="#" style="padding: 10px; border: 1px solid rgba(0,0,0,0.05); border-radius: 8px; font-size: 0.9rem;">🏠 แบบฟอร์มขออนุญาตก่อสร้าง</a>
+                    <a href="#" style="padding: 10px; border: 1px solid rgba(0,0,0,0.05); border-radius: 8px; font-size: 0.9rem;">👵 ทะเบียนเบี้ยยังชีพผู้สูงอายุ</a>
+                    <a href="#" style="padding: 10px; border: 1px solid rgba(0,0,0,0.05); border-radius: 8px; font-size: 0.9rem;">📑 คำร้องทั่วไป</a>
+                </div>
+            </div>
+
+            <!-- Contact/SOS - Below Download Forms (25% of total, 50% of right side) -->
+            <div class="bento-item span-1 glass" style="border-top: 5px solid var(--accent);">
+                <h4>☎️ สายด่วนเทศบาล</h4>
+                <p style="font-size: 1.2rem; font-weight: 700; color: var(--primary); margin: 10px 0;">1132</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">ติดต่อสอบถามข้อมูลเบื้องต้น หรือแจ้งเหตุฉุกเฉิน</p>
+            </div>
+
+            <!-- Tax Info - Below Download Forms (Right Side - Small) -->
+            <div class="bento-item span-1 glass">
+                <h4>📊 ข้อมูลภาษี</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0;">ตรวจสอบตารางการชำระภาษี...</p>
+                <a href="#" style="color: var(--primary); font-size: 0.85rem; font-weight: 600;">ดูตารางชำระ →</a>
+            </div>
+
+            <!-- Status Track Section (Dynamic Grid) - Moved to bottom & Span 4 (Full Width) -->
+            <div class="bento-item span-4 glass" style="margin-top: 20px;">
+                <div class="section-header">
+                    <h3>🔍 ติดตามสถานะคำร้องล่าสุด (แสดงผลแถวละ 5 รายการ)</h3>
+                    <div class="line"></div>
+                </div>
+                <div id="requests-grid" class="requests-grid-container">
+                    <!-- Items will be injected here -->
+                    <p id="no-requests" style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">ยังไม่มีข้อมูลคำร้องในระบบ</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Request Detail Modal -->
+    <div id="request-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px;">
+        <div class="glass" style="max-width: 600px; width: 100%; background: white; padding: 30px; border-radius: var(--radius-lg); position: relative; animation: modalIn 0.3s ease-out; max-height: 90vh; overflow-y: auto;">
+            <button onclick="closeModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+            <h3 id="modal-title" style="color: var(--primary); margin-bottom: 20px;">รายละเอียดคำร้อง</h3>
+            <div id="modal-content" style="font-size: 0.95rem; color: var(--text-main); line-height: 1.8;">
+                <!-- Content will be injected -->
+            </div>
+            <button onclick="closeModal()" style="margin-top: 25px; width: 100%; padding: 12px; background: #f1f5f9; border: none; border-radius: 8px; cursor: pointer; font-weight: 500;">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .request-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .request-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,86,179,0.1);
+            transform: translateY(-3px);
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .status-waiting { background: #fee2e2; color: #ef4444; }
+        .status-doing { background: #fef3c7; color: #d97706; }
+        .status-done { background: #dcfce7; color: #16a34a; }
+        
+        .request-img-thumb {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            background: #f1f5f9;
+        }
+
+        .requests-grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .requests-grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .requests-grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .requests-grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+        <p style="margin-top: 10px; opacity: 0.3; font-size: 0.7rem;"><a href="admin.html" style="text-decoration: none; color: inherit;">Admin</a></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <div id="overlay" class="overlay"></div>
+    
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item active">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // Image Compression Function
+        async function compressImage(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        // Compress to JPEG
+                        const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
+                        resolve(compressedBase64);
+                    };
+                };
+            });
+        }
+
+        let isLocationReady = false;
+
+        function triggerCapture() {
+            if (!isLocationReady) {
+                // จังหวะที่ 1: ดึงพิกัดก่อน
+                const btn = document.getElementById('capture-btn');
+                const text = document.getElementById('capture-text');
+                const icon = document.getElementById('capture-icon');
+                
+                if (btn) btn.style.background = '#f59e0b'; // สีส้ม (กำลังดึง)
+                if (btn) btn.style.borderColor = '#f59e0b';
+                if (text) text.innerHTML = '⌛ กำลังดึงพิกัด...';
+                
+                getLocation(true);
+            } else {
+                // จังหวะที่ 2: พิกัดพร้อมแล้ว เปิดกล้องได้
+                document.getElementById('req-image-camera').click();
+            }
+        }
+
+        function getLocation(silent = false) {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const latEl = document.getElementById('req-lat');
+                        const lngEl = document.getElementById('req-lng');
+                        const notifEl = document.getElementById('location-notif');
+                        
+                        const btn = document.getElementById('capture-btn');
+                        const text = document.getElementById('capture-text');
+                        const icon = document.getElementById('capture-icon');
+
+                        if (latEl) latEl.value = position.coords.latitude;
+                        if (lngEl) lngEl.value = position.coords.longitude;
+                        
+                        isLocationReady = true;
+                        
+                        // อัปเดต UI ปุ่มให้พร้อมถ่าย
+                        if (btn) btn.style.background = 'var(--primary)';
+                        if (btn) btn.style.borderColor = 'var(--primary)';
+                        if (text) text.innerHTML = '📸 ถ่ายรูปได้เลย';
+                        if (icon) icon.innerHTML = '📸';
+                        
+                        if (notifEl) notifEl.style.display = 'inline';
+                        if (!silent) alert('ดึงพิกัดสำเร็จ พร้อมถ่ายรูปแล้วครับ');
+                    },
+                    (error) => {
+                        console.warn('Geolocation error:', error.message);
+                        const text = document.getElementById('capture-text');
+                        if (text) text.innerHTML = '⚠️ ดึงพิกัดไม่สำเร็จ';
+                        alert('ไม่สามารถดึงพิกัดได้ กรุณาเปิด GPS และลองใหม่อีกครั้ง');
+                    },
+                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+                );
+            }
+        }
+
+        // Handle Attach File (Manual Selection)
+        document.getElementById('req-image-file').addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                updateSelectionUI(this.files[0], false);
+            }
+        });
+
+        // Handle Camera Capture
+        document.getElementById('req-image-camera').addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                updateSelectionUI(this.files[0], true);
+            }
+        });
+
+        function updateSelectionUI(file, hasLocation) {
+            selectedImageFile = file;
+            const statusEl = document.getElementById('selection-status');
+            const nameEl = document.getElementById('file-name-display');
+            const notifEl = document.getElementById('location-notif');
+            
+            if (statusEl) statusEl.style.display = 'flex';
+            if (nameEl) nameEl.innerHTML = file.name;
+            
+            if (hasLocation) {
+                if (notifEl) notifEl.style.display = 'inline';
+            } else {
+                if (notifEl) notifEl.style.display = 'none';
+                const latEl = document.getElementById('req-lat');
+                const lngEl = document.getElementById('req-lng');
+                if (latEl) latEl.value = '';
+                if (lngEl) lngEl.value = '';
+            }
+        }
+
+        function clearSelection() {
+            selectedImageFile = null;
+            isLocationReady = false;
+            const fileInput = document.getElementById('req-image-file');
+            const camInput = document.getElementById('req-image-camera');
+            const statusEl = document.getElementById('selection-status');
+            const latEl = document.getElementById('req-lat');
+            const lngEl = document.getElementById('req-lng');
+            
+            const btn = document.getElementById('capture-btn');
+            const text = document.getElementById('capture-text');
+            const icon = document.getElementById('capture-icon');
+
+            if (fileInput) fileInput.value = '';
+            if (camInput) camInput.value = '';
+            if (statusEl) statusEl.style.display = 'none';
+            if (latEl) latEl.value = '';
+            if (lngEl) lngEl.value = '';
+            
+            // คืนค่าปุ่ม
+            if (btn) btn.style.background = '#94a3b8';
+            if (btn) btn.style.borderColor = '#94a3b8';
+            if (text) text.innerHTML = 'กดยืนยันพิกัดก่อนถ่าย';
+            if (icon) icon.innerHTML = '📡';
+        }
+
+        function renderRequests() {
+            const grid = document.getElementById('requests-grid');
+            if (!grid) return; // Null Guard
+
+            const requests = JSON.parse(localStorage.getItem('detudom_requests') || '[]');
+            const noReqEl = document.getElementById('no-requests');
+            
+            if (requests.length === 0) {
+                if (noReqEl) noReqEl.style.display = 'block';
+                return;
+            } else {
+                if (noReqEl) noReqEl.style.display = 'none';
+            }
+
+            grid.innerHTML = '';
+            requests.slice().reverse().forEach(req => {
+                const card = document.createElement('div');
+                card.className = 'request-card';
+                card.onclick = () => showRequestDetail(req);
+                
+                const statusClass = req.status === 'เสร็จสิ้น' ? 'status-done' : (req.status === 'รอดำเนินการ' ? 'status-waiting' : 'status-doing');
+                
+                card.innerHTML = `
+                    <span class="status-badge ${statusClass}">${req.status}</span>
+                    <h4 style="font-size: 0.9rem; margin-bottom: 5px; color: var(--primary-dark);">${req.type}</h4>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px;">👤 ${req.name}</p>
+                    <p style="font-size: 0.75rem; color: var(--primary); font-weight: 500;">🏛️ ${req.division || 'กองช่าง'}</p>
+                    ${req.image ? `<img src="${req.image}" class="request-img-thumb" alt="Evidence">` : ''}
+                    <p style="font-size: 0.7rem; color: #aaa; margin-top: auto; padding-top: 10px;">📅 ${req.date}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showRequestDetail(req) {
+            const modal = document.getElementById('request-modal');
+            const content = document.getElementById('modal-content');
+            
+            let locationHtml = req.lat ? `
+                <p><strong>📍 พิกัด:</strong> ${req.lat}, ${req.lng}</p>
+                <a href="https://www.google.com/maps?q=${req.lat},${req.lng}" target="_blank" style="display: inline-block; margin-top: 5px; padding: 5px 10px; background: #4285F4; color: white; border-radius: 4px; font-size: 0.8rem; text-decoration: none;">🌐 เปิดใน Google Maps</a>
+            ` : '<p><strong>📍 พิกัด:</strong> ไม่ระบุ</p>';
+
+            content.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div>
+                        ${req.image ? `<img src="${req.image}" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: zoom-in;" onclick="window.open(this.src)">` : '<div style="background: #f1f5f9; height: 150px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">ไม่มีรูปภาพ</div>'}
+                    </div>
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                        <p><strong>หมวดหมู่:</strong> ${req.type}</p>
+                        <p><strong>กองที่รับผิดชอบ:</strong> <span style="color: var(--primary);">${req.division || 'กองช่าง'}</span></p>
+                        <p><strong>ผู้แจ้ง:</strong> ${req.name}</p>
+                        <p><strong>ติดต่อ:</strong> ${req.phone || 'ไม่ระบุ'}</p>
+                        <p><strong>วันที่:</strong> ${req.date}</p>
+                        <p><strong>📍 สถานที่:</strong> ${req.location || 'ไม่ระบุ'}</p>
+                        ${locationHtml}
+                    </div>
+                </div>
+                <div>
+                    <p><strong>รายละเอียดปัญหา:</strong></p>
+                    <div style="background: white; border: 1px solid #eee; padding: 15px; border-radius: 12px; margin-top: 10px; min-height: 80px;">${req.detail}</div>
+                    
+                    ${req.done_image ? `
+                        <div style="margin-top: 20px; border-top: 2px dashed #dcfce7; padding-top: 20px;">
+                            <p style="color: #16a34a; font-weight: 700;">✅ ดำเนินการเสร็จสิ้นแล้ว</p>
+                            <img src="${req.done_image}" style="width: 100%; border-radius: 12px; margin-top: 10px; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.2);">
+                        </div>
+                    ` : ''}
+
+                    <p style="margin-top: 20px;"><strong>สถานะปัจจุบัน:</strong> <span class="status-badge ${req.status === 'เสร็จสิ้น' ? 'status-done' : (req.status === 'รอดำเนินการ' ? 'status-waiting' : 'status-doing')}" style="font-size: 0.9rem; padding: 5px 15px;">${req.status}</span></p>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('request-modal').style.display = 'none';
+        }
+
+        document.getElementById('service-request-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            if (submitBtn) {
+                submitBtn.innerHTML = '⏳ กำลังประมวลผลรูปภาพ...';
+                submitBtn.disabled = true;
+            }
+
+            try {
+                // Get file from whichever input was used
+                const file = selectedImageFile;
+                let imageData = null;
+
+                if (file) {
+                    // Compress image before saving
+                    imageData = await compressImage(file, 800, 0.7);
+                } else {
+                    alert('กรุณาเลือกรูปภาพหรือถ่ายรูปประกอบความเสียหาย');
+                    submitBtn.innerHTML = 'ส่งเรื่องเข้าสู่ระบบ';
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                const request = {
+                    id: 'REQ' + Date.now(),
+                    name: document.getElementById('req-name').value,
+                    phone: document.getElementById('req-phone').value,
+                    type: document.getElementById('req-type').value,
+                    location: document.getElementById('req-location').value,
+                    detail: document.getElementById('req-detail').value,
+                    image: imageData, 
+                    lat: document.getElementById('req-lat').value,
+                    lng: document.getElementById('req-lng').value,
+                    status: 'รอดำเนินการ',
+                    division: 'กองช่าง', // Default division
+                    date: new Date().toLocaleDateString('th-TH')
+                };
+
+                const requests = JSON.parse(localStorage.getItem('detudom_requests') || '[]');
+                requests.push(request);
+                
+                localStorage.setItem('detudom_requests', JSON.stringify(requests));
+                alert('ส่งเรื่องร้องเรียนสำเร็จ!');
+                
+                document.getElementById('service-request-form').reset();
+                clearSelection();
+                renderRequests();
+
+            } catch (error) {
+                console.error(error);
+                alert('เกิดข้อผิดพลาด: ' + (error.name === 'QuotaExceededError' ? 'พื้นที่จัดเก็บเต็ม กรุณาลบข้อมูลเก่าออกบ้าง' : error.message));
+            } finally {
+                submitBtn.innerHTML = 'ส่งเรื่องเข้าสู่ระบบ';
+                submitBtn.disabled = false;
+            }
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('request-modal');
+            if (event.target == modal) closeModal();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderRequests);
+    </script>
+
+</body>
+</html>
+
+

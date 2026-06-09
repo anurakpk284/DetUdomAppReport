@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เทศบาลเมืองเดชอุดม - หน้าแรก</title>
+    <meta name="description" content="เว็บไซต์อย่างเป็นทางการของเทศบาลเมืองเดชอุดม แจ้งข่าวสาร ติดต่อหน่วยงาน และแนะนำแผนกต่างๆ">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="เมนูนำทางหลัก">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html" class="nav-link active" role="menuitem" aria-current="page">หน้าแรก</a></li>
+                <li class="nav-item" role="none"><a href="news.html" class="nav-link" role="menuitem">ข่าวสาร</a></li>
+                <li class="nav-item" role="none"><a href="services.html" class="nav-link" role="menuitem">บริการประชาชน</a></li>
+                <li class="nav-item" role="none"><a href="gallery.html" class="nav-link" role="menuitem">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="#" class="nav-link dropdown-toggle" id="staff-dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false">ทำเนียบบุคลากร <span class="arrow" aria-hidden="true">▾</span></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="staff-dropdown">
+                        <li role="none"><a href="executives.html" role="menuitem">คณะผู้บริหาร</a></li>
+                        <li role="none"><a href="staff.html" role="menuitem">หัวหน้าส่วนราชการ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="animate-fade-in-up">บริการด้วยใจ <br>เพื่อรอยยิ้มของชาวเดชอุดม</h2>
+            <p class="animate-fade-in-up" style="animation-delay: 0.2s;">เทศบาลเมืองเดชอุดม มุ่งเน้นการพัฒนาที่ยั่งยืน และการบริการประชาชนด้วยความโปร่งใสและทันสมัย</p>
+        </div>
+    </header>
+
+    <!-- Main Content: Bento Grid -->
+    <main class="main-content">
+        <div class="bento-container">
+            <!-- Featured News Card (Large) - Span 4 - Solid White background as requested -->
+            <div class="bento-item span-4 row-2">
+                <div class="section-header">
+                    <h3 style="display: flex; align-items: center; gap: 8px;">📢 ข่าวประชาสัมพันธ์</h3>
+                    <div class="line"></div>
+                </div>
+                <div class="news-list">
+                    <article class="featured-news">
+                        <div class="news-image-placeholder">รูป</div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 10px; color: var(--primary);">โครงการพัฒนาเมืองและการปรับปรุงภูมิทัศน์ 2569</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">ร่วมเป็นส่วนหนึ่งในการขับเคลื่อนเมืองเดชอุดมให้น่าอยู่ยิ่งขึ้น ด้วยแผนการดำเนินงานชุดใหม่ที่เน้นพื้นที่สีเขียว...</p>
+                        <a href="news.html" style="display: inline-block; margin-top: 15px; color: var(--primary); font-weight: 600;">อ่านต่อ →</a>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Facebook Feed Card (Tall) - Align with Map bottom -->
+            <div class="bento-item span-2 row-4">
+                <div class="fb-container-bento">
+                    <div class="section-header">
+                        <h3>🔵 กิจกรรม (Facebook)</h3>
+                        <div class="line"></div>
+                    </div>
+                    <div class="fb-iframe-container">
+                        <iframe 
+                            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FdetudomcityMUL&tabs=timeline&width=500&height=1200&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:none; overflow:hidden; min-height: 1000px;" 
+                            scrolling="no" 
+                            frameborder="0" 
+                            allowfullscreen="true" 
+                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Services (Grid) -->
+            <div class="bento-item span-2">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="font-size: 2.5rem; color: #9333ea;">🛠️</span>
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin: 0;">บริการ</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">แจ้งเรื่องร้องเรียน/บริการออนไลน์</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E-Service Shortcut -->
+            <div class="bento-item span-2 animate-pulse-slow" style="background: var(--grad-primary); color: white; border: none; cursor: pointer;" onclick="location.href='services.html'">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h3 style="color: white; margin-bottom: 5px; font-size: 1.6rem;">E-Service</h3>
+                        <p style="opacity: 0.9; font-size: 0.85rem;">รวดเร็ว ทันใจ ไม่ต้องเดินทาง</p>
+                    </div>
+                    <span style="font-size: 2rem; opacity: 0.6;">⚡</span>
+                </div>
+                <div style="margin-top: 20px; font-size: 0.85rem; font-weight: 600; text-align: right;">เข้าสู่ระบบบริการออนไลน์ →</div>
+            </div>
+
+            <!-- Google Maps Embed - Span 4 to match News width -->
+            <div class="bento-item span-4 glass" style="padding: 0; overflow: hidden; min-height: 300px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15433.904265545238!2d105.05879!3d14.9240978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3114203f79257a37%3A0xcb8e0cdd206c5f78!2z4Liq4Liz4LiZ4LiB4LiH4LiH4Liy4LiZ4LmA4LiX4Lio4Lia4Liy4Lil4LmA4Lih4Li34Lit4LiH4LmA4LiU4LiK4Lit4Li44LiU4Lih!5e0!3m2!1sth!2sth!4v1713319087786!5m2!1sth!2sth" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+        <div style="margin-top: 20px; opacity: 0.5;">
+            <p>UI UX Pro Max Skill Applied | <a href="admin.html" style="text-decoration: none; color: inherit;">Admin</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const INITIAL_NEWS = [];
+
+            const news = JSON.parse(localStorage.getItem('detudom_news') || '[]').filter(n => n.status === 'เผยแพร่');
+            const newsList = document.querySelector('.news-list');
+            
+            if (news.length > 0) {
+                const latest = news[news.length - 1];
+                let imgHTML = '';
+                if (latest.image) {
+                    imgHTML = `<div style="height: 200px; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 15px; background: #eee;"><img src="${latest.image}" style="width:100%; height:100%; object-fit:cover;"></div>`;
+                }
+                newsList.innerHTML = `
+                    <article class="featured-news" style="margin-top: 20px;">
+                        ${imgHTML}
+                        <h4 style="font-size: 1.3rem; margin-bottom: 10px; color: var(--primary);">${latest.topic}</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">📍 ${latest.category} | โพสต์เมื่อ: ${latest.date || 'เร็วๆ นี้'}</p>
+                        <a href="news-detail.html?id=${latest.id}" style="display: inline-block; margin-top: 15px; color: var(--primary); font-weight: 600;">อ่านรายละเอียด →</a>
+                    </article>
+                `;
+            } else {
+                // Override hardcoded HTML when perfectly empty (Premium Empty State)
+                newsList.innerHTML = `
+                    <article class="featured-news" style="margin-top: 20px; text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: var(--radius-md); border: 2px dashed #e2e8f0;">
+                        <div style="font-size: 3.5rem; margin-bottom: 15px; filter: grayscale(1); opacity: 0.5;">📰</div>
+                        <h4 style="font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 8px;">ยังไม่มีข่าวประชาสัมพันธ์ใหม่ในขณะนี้</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 250px; margin: 0 auto;">ท่านสามารถติดตามข่าวสารล่าสุดได้ผ่านหน้า Facebook ของเทศบาลด้านล่าง</p>
+                        <a href="news.html" style="display: inline-block; margin-top: 20px; font-size: 0.85rem; color: var(--primary); font-weight: 600; text-decoration: underline;">ดูคลังข่าวสารย้อนหลัง</a>
+                    </article>
+                `;
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <div id="overlay" class="overlay"></div>
+    
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item active">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff-view.html?cat=executives" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>

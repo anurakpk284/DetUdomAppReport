@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดข่าวสาร - เทศบาลเมืองเดชอุดม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--glass-shadow);
+        }
+        .news-category-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .news-title {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        .news-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        .news-full-image {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .news-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            white-space: pre-line;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f1f5f9;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: #e2e8f0;
+            transform: translateX(-5px);
+        }
+        @media (max-width: 768px) {
+            .detail-container {
+                padding: 20px;
+                border-radius: 0;
+            }
+            .news-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></li>
+                <li class="nav-item"><a href="news.html" class="nav-link active">ข่าวสาร</a></li>
+                <li class="nav-item"><a href="services.html" class="nav-link">บริการประชาชน</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" id="staff-dropdown">ทำเนียบบุคลากร <span class="arrow">▾</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="executives.html">คณะผู้บริหาร</a></li>
+                        <li><a href="staff.html">หัวหน้าส่วนราชการ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="min-height: 150px; padding-top: 100px; background: linear-gradient(135deg, #0056b3 0%, #004494 100%);">
+        <!-- Minimal hero for detail page -->
+    </header>
+
+    <main class="main-content" style="margin-top: -60px; padding-bottom: 100px;">
+        <div class="detail-container" id="news-detail-content">
+            <a href="news.html" class="back-btn">← ย้อนกลับไปหน้าข่าวสาร</a>
+            <div id="loading">กำลังโหลดข้อมูลข่าว...</div>
+            <!-- Dynamic content injected here -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const newsId = params.get('id');
+            const container = document.getElementById('news-detail-content');
+            
+            if (!newsId) {
+                container.innerHTML = '<h3>ไม่พบรหัสข่าวที่ระบุ</h3><a href="news.html" class="back-btn">กลับหน้าข่าวสาร</a>';
+                return;
+            }
+
+            const newsData = JSON.parse(localStorage.getItem('detudom_news') || '[]');
+            const item = newsData.find(n => n.id == newsId);
+
+            if (item) {
+                container.innerHTML = `
+                    <a href="news.html" class="back-btn">← ย้อนกลับไปหน้าข่าวสาร</a>
+                    <div class="news-category-tag">${item.category}</div>
+                    <h2 class="news-title">${item.topic}</h2>
+                    <div class="news-meta">
+                        <span>👤 โดย: ${item.author || 'ผู้ดูแลระบบ'}</span>
+                        <span>📅 วันที่: ${item.date || 'ไม่ระบุ'}</span>
+                    </div>
+                    ${item.image ? `<img src="${item.image}" class="news-full-image" alt="News Image">` : ''}
+                    <div class="news-content">
+                        ${item.content ? item.content : 'ไม่มีรายละเอียดเนื้อหาข่าว'}
+                    </div>
+                `;
+                document.title = `${item.topic} - เทศบาลเมืองเดชอุดม`;
+            } else {
+                container.innerHTML = '<h3>ขออภัย ไม่พบข่าวที่คุณต้องการ</h3><p>ข่าวนี้อาจถูกลบไปแล้วหรือยังไม่ได้รับการเผยแพร่</p><a href="news.html" class="back-btn">กลับหน้าข่าวสาร</a>';
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <div id="overlay" class="overlay"></div>
+    
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item active">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>

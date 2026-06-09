@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภาพกิจกรรม - เทศบาลเมืองเดชอุดม</title>
+    <meta name="description" content="คลังภาพกิจกรรม งานประเพณี และการดำเนินงานพัฒนาเมืองเดชอุดม">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="เมนูนำทางหลัก">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" aria-hidden="true">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </a>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html" class="nav-link" role="menuitem">หน้าแรก</a></li>
+                <li class="nav-item" role="none"><a href="news.html" class="nav-link" role="menuitem">ข่าวสาร</a></li>
+                <li class="nav-item" role="none"><a href="services.html" class="nav-link" role="menuitem">บริการประชาชน</a></li>
+                <li class="nav-item" role="none"><a href="gallery.html" class="nav-link active" role="menuitem" aria-current="page">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="#" class="nav-link dropdown-toggle" id="staff-dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false">ทำเนียบบุคลากร <span class="arrow" aria-hidden="true">▾</span></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="staff-dropdown">
+                        <li role="none"><a href="executives.html" role="menuitem">คณะผู้บริหาร</a></li>
+                        <li role="none"><a href="staff.html" role="menuitem">หัวหน้าส่วนราชการ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="hero" style="min-height: 350px; padding-top: 120px;">
+        <div class="hero-content">
+            <h2 class="animate-fade-in-up">คลังภาพกิจกรรม</h2>
+            <p class="animate-fade-in-up" style="animation-delay: 0.2s;">ประมวลภาพความประทับใจ กิจกรรม งานประเพณี และการดำเนินงานเพื่อพัฒนาเมืองเดชอุดมให้น่าอยู่</p>
+        </div>
+    </header>
+
+    <!-- Main Content: Gallery Bento Grid -->
+    <main class="main-content">
+        <div class="section-header">
+            <h3>📸 ภาพกิจกรรมล่าสุด</h3>
+            <div class="line"></div>
+        </div>
+
+        <div class="bento-container" id="gallery-grid">
+            <!-- ข้อมูลรูปภาพจากข่าว จะถูก Render ใส่ในส่วนนี้อัตโนมัติด้วย JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+        <p style="margin-top: 15px; opacity: 0.4; font-size: 0.75rem;">
+            มุ่งมั่นพัฒนา เพื่อคุณภาพชีวิตที่ดีของชาวเดชอุดม | <a href="admin.html" style="text-decoration: none; color: inherit;">Admin</a>
+        </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const newsData = JSON.parse(localStorage.getItem('detudom_news') || '[]');
+            const galleryGrid = document.getElementById('gallery-grid');
+            
+            // รูปพื้นฐานกันเหนียว หากในข่าวนั้นๆ ไม่มีการใส่รูปมาด้วย
+            const defaultImages = [
+                "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800",
+                "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=400",
+                "https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=400",
+                "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=800"
+            ];
+
+            if (newsData.length === 0) {
+                galleryGrid.innerHTML = `
+                    <div class="bento-item glass" style="padding: 30px; grid-column: span 3; text-align: center;">
+                        <span style="font-size: 3rem; display: block; margin-bottom: 10px;">📸</span>
+                        <h3>ยังไม่มีภาพกิจกรรม</h3>
+                        <p style="color: var(--text-muted);">ขณะนี้ยังไม่มีการเพิ่มข่าวสารใดๆ จากส่วนกลาง</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let htmlString = "";
+            let publishCount = 0;
+
+            newsData.forEach((item, index) => {
+                if (item.status === 'เผยแพร่') {
+                    publishCount++;
+                    // คำนวณรูปแบบการขยายช่อง Layout เหมือนนิตยสาร
+                    let spanClass = (publishCount % 3 === 1) ? "span-2 row-2" : "";
+                    if (publishCount % 4 === 0) spanClass = "span-2";
+                    
+                    const imgUrl = item.image || defaultImages[index % defaultImages.length];
+
+                    htmlString += `
+                        <div class="bento-item glass ${spanClass}" style="padding: 0; overflow: hidden; position: relative; min-height: 250px;">
+                            <img src="${imgUrl}" alt="${item.topic}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white;">
+                                <h4 style="margin: 0; color: white; font-size: 1.1rem; line-height: 1.4;">${item.topic}</h4>
+                                <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">📍 ${item.category} | ${item.date}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            if (htmlString === "") {
+               galleryGrid.innerHTML = `
+                    <div class="bento-item glass" style="padding: 30px; grid-column: span 3; text-align: center;">
+                        <span style="font-size: 3rem; display: block; margin-bottom: 10px;">📸</span>
+                        <h3>ไม่พบภาพกิจกรรมที่เผยแพร่</h3>
+                        <p style="color: var(--text-muted);">ระบบยังไม่มีข้อมูลภาพกิจกรรมที่อยู่ในสถานะ 'เผยแพร่'</p>
+                    </div>
+                `;
+            } else {
+               galleryGrid.innerHTML = htmlString;
+               
+               // Re-apply staggering animation
+               const newItems = document.querySelectorAll('#gallery-grid .bento-item');
+               newItems.forEach((item, idx) => {
+                   item.style.opacity = '0';
+                   item.style.transform = 'translateY(20px)';
+                   setTimeout(() => {
+                       item.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                       item.style.opacity = '1';
+                       item.style.transform = 'translateY(0)';
+                   }, 100 * idx);
+               });
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <div id="overlay" class="overlay"></div>
+    
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>
+

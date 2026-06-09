@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำเนียบบุคลากร - เทศบาลเมืองเดชอุดม</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="เมนูนำทางหลัก">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html" class="nav-link" role="menuitem">หน้าแรก</a></li>
+                <li class="nav-item" role="none"><a href="news.html" class="nav-link" role="menuitem">ข่าวสาร</a></li>
+                <li class="nav-item" role="none"><a href="services.html" class="nav-link" role="menuitem">บริการประชาชน</a></li>
+                <li class="nav-item" role="none"><a href="gallery.html" class="nav-link" role="menuitem">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="#" class="nav-link dropdown-toggle active" id="staff-dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-current="page">ทำเนียบบุคลากร <span class="arrow" aria-hidden="true">▾</span></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="staff-dropdown">
+                        <!-- Dynamic Menu Items will be injected by script.js -->
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 250px; padding-top: 120px;">
+        <div class="hero-content">
+            <h2 id="cat-title" class="animate-fade-in-up">ทำเนียบบุคลากร</h2>
+            <p id="cat-subtitle" class="animate-fade-in-up" style="animation-delay: 0.2s;">บุคลากรเทศบาลเมืองเดชอุดม</p>
+        </div>
+    </header>
+
+    <style>
+        .row-title-banner {
+            background: #1e40af; /* Deep Blue based on image */
+            color: white;
+            padding: 12px 40px;
+            margin: 20px auto 30px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 4px; /* Slight round like image */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            min-width: 300px;
+        }
+        .row-container {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+        
+        /* 📱 Pro Max Animation Initial State */
+        .staff-card, .row-title-banner {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-top: 0; padding-top: 50px;">
+        <div id="staff-container">
+            <!-- Dynamic data will be injected here -->
+            <div style="text-align: center; padding: 50px; color: var(--text-muted);">
+                ⌛ กำลังโหลดข้อมูล...
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const urlParams = new URLSearchParams(window.location.search);
+                const catId = urlParams.get('cat');
+                
+                if (!catId) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                // 1. Get Categories and set Title
+                const cats = JSON.parse(localStorage.getItem('detudom_staff_cats') || '[]');
+                const catInfo = cats.find(c => c.id === catId);
+                
+                if (catInfo) {
+                    document.getElementById('cat-title').innerText = catInfo.name;
+                    document.title = `${catInfo.name} - เทศบาลเมืองเดชอุดม`;
+                }
+
+                // 2. Get Staff Data
+                const staffData = JSON.parse(localStorage.getItem('detudom_staff') || '[]');
+                const container = document.getElementById('staff-container');
+                
+                const filteredStaff = staffData
+                    .filter(s => s.category === catId);
+
+                if (filteredStaff.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 50px; color: var(--text-muted);">ไม่พบข้อมูลบุคลากรในหมวดหมู่นี้</div>';
+                    return;
+                }
+
+                // 3. Group by Row and Render
+                const groupedByRow = filteredStaff.reduce((acc, staff) => {
+                    const rowNum = staff.row || 1;
+                    if (!acc[rowNum]) acc[rowNum] = [];
+                    acc[rowNum].push(staff);
+                    return acc;
+                }, {});
+
+                const sortedRowNums = Object.keys(groupedByRow).sort((a, b) => a - b);
+                
+                let html = '';
+                sortedRowNums.forEach(rowNum => {
+                    // Creation order (ID) sort
+                    const rowStaff = groupedByRow[rowNum].sort((a, b) => a.id - b.id);
+                    
+                    // Check for Row Title (from anyone in the row)
+                    const rowTitle = rowStaff.find(s => s.rowTitle)?.rowTitle;
+                    
+                    html += `<div class="row-container">`;
+                    if (rowTitle) {
+                        html += `<div class="row-title-banner">${rowTitle}</div>`;
+                    }
+                    
+                    html += `<div class="staff-grid">`;
+                    rowStaff.forEach(s => {
+                        html += `
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder">${s.image ? `<img src="${s.image}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">` : '👤'}</div>
+                                <h4 class="staff-name" title="${s.name}">${s.name}</h4>
+                                <p class="staff-position" title="${s.position}">${s.position}</p>
+                                <div class="staff-contact">
+                                    ${s.phone ? `<p style="font-size:0.85rem; margin-top:5px; color:var(--primary); font-weight:600;">📞 ${s.phone}</p>` : ''}
+                                    ${s.email ? `<p style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">📧 ${s.email}</p>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div></div>`;
+                });
+                
+                container.innerHTML = html;
+
+                // 4. Trigger Staggered Animation
+                const animItems = container.querySelectorAll('.staff-card, .row-title-banner');
+                animItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 100 * index); // 100ms staggered delay
+                });
+            });
+        </script>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <div id="overlay" class="overlay"></div>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff-view.html?cat=executives" class="bottom-nav-item active">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>

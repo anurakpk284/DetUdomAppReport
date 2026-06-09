@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คณะผู้บริหาร - เทศบาลเมืองเดชอุดม</title>
+    <meta name="description" content="รายนามและข้อมูลติดต่อคณะผู้บริหารเทศบาลเมืองเดชอุดม">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="เมนูนำทางหลัก">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🏛️</div>
+                <div class="logo-text">
+                    <h1>เทศบาลเมืองเดชอุดม</h1>
+                    <p>Det Udom Town Municipality</p>
+                </div>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html" class="nav-link" role="menuitem">หน้าแรก</a></li>
+                <li class="nav-item" role="none"><a href="news.html" class="nav-link" role="menuitem">ข่าวสาร</a></li>
+                <li class="nav-item" role="none"><a href="services.html" class="nav-link" role="menuitem">บริการประชาชน</a></li>
+                <li class="nav-item" role="none"><a href="gallery.html" class="nav-link" role="menuitem">ภาพกิจกรรม</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="#" class="nav-link dropdown-toggle active" id="staff-dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-current="page">ทำเนียบบุคลากร <span class="arrow" aria-hidden="true">▾</span></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="staff-dropdown">
+                        <li role="none"><a href="executives.html" role="menuitem" class="active">คณะผู้บริหาร</a></li>
+                        <li role="none"><a href="staff.html" role="menuitem">หัวหน้าส่วนราชการ</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 250px; padding-top: 120px; padding-bottom: 50px;">
+        <div class="hero-content">
+            <h2 class="animate-fade-in-up">คณะผู้บริหาร</h2>
+            <p class="animate-fade-in-up" style="animation-delay: 0.2s;">มุ่งมั่นบริหารงานด้วยความโปร่งใส เพื่อการพัฒนาที่มีประสิทธิภาพและยั่งยืน</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-top: 0; padding-top: 50px;">
+        <div class="section-header" style="text-align: center;">
+            <h3>🎭 ทำเนียบคณะผู้บริหาร</h3>
+            <div class="line" style="margin: 8px auto 0 auto;"></div>
+        </div>
+
+        <div id="executives-container">
+            <!-- Dynamic data will be injected here -->
+            <div style="text-align: center; padding: 50px; color: var(--text-muted);">
+                ⌛ กำลังโหลดข้อมูลคณะผู้บริหาร...
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const staffData = JSON.parse(localStorage.getItem('detudom_staff') || '[]');
+                const container = document.getElementById('executives-container');
+                // Sort by Order
+                const executives = staffData
+                    .filter(s => s.category === 'executives')
+                    .sort((a,b) => (a.order || 99) - (b.order || 99));
+
+                if (executives.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 50px; color: var(--text-muted);">ไม่พบข้อมูลคณะผู้บริหารในขณะนี้</div>';
+                    return;
+                }
+
+                // Render Top Leader (First in sorted list)
+                const mayor = executives[0];
+                const others = executives.slice(1);
+
+                let html = `
+                    <div style="max-width: 400px; margin: 40px auto;">
+                        <div class="staff-card" style="border: 2px solid var(--primary-light);">
+                            <div class="staff-img-placeholder">${mayor.image ? `<img src="${mayor.image}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">` : '🤵'}</div>
+                            <h4 class="staff-name">${mayor.name}</h4>
+                            <p class="staff-position">${mayor.position}</p>
+                            <div class="staff-contact">
+                                ${mayor.email ? `<p>📧 ${mayor.email}</p>` : ''}
+                                ${mayor.phone ? `<p>📞 ${mayor.phone}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-grid">
+                `;
+
+                others.forEach(s => {
+                    html += `
+                        <div class="staff-card">
+                            <div class="staff-img-placeholder">${s.image ? `<img src="${s.image}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">` : '👨‍💼'}</div>
+                            <h4 class="staff-name">${s.name}</h4>
+                            <p class="staff-position">${s.position}</p>
+                            <div class="staff-contact">
+                                ${s.phone ? `<p>📞 ${s.phone}</p>` : ''}
+                                ${s.email ? `<p>📧 ${s.email}</p>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                container.innerHTML = html;
+            });
+        </script>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 เทศบาลเมืองเดชอุดม. สงวนลิขสิทธิ์.</p>
+        <p>ที่อยู่: เลขที่ 555 หมู่ 1 ถนนสถลมาร์ค ต.เมืองเดช อ.เดชอุดม จ.อุบลราชธานี 34160 | โทร: 045-361661-3</p>
+        <p style="margin-top: 10px; opacity: 0.3; font-size: 0.7rem;"><a href="admin.html" style="text-decoration: none; color: inherit;">Admin</a></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <!-- 📱 Mobile UI Components (Pro Max Upgrade) -->
+    <div id="overlay" class="overlay"></div>
+    
+    <nav class="mobile-bottom-nav" aria-label="เมนูทางลัดมือถือ">
+        <div class="bottom-nav-container">
+            <a href="index.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🏠</span>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="news.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">📰</span>
+                <span>ข่าวสาร</span>
+            </a>
+            <a href="services.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">🛠️</span>
+                <span>บริการ</span>
+            </a>
+            <a href="staff.html" class="bottom-nav-item">
+                <span style="font-size: 1.2rem;">👥</span>
+                <span>บุคลากร</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>
